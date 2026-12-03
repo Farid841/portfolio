@@ -1,4 +1,4 @@
-# Farid M. — Portfolio landing page
+# Farid M., portfolio landing page
 
 Personal landing page built with **Next.js (App Router)**, **TypeScript** and **Tailwind CSS**, exported as a fully static site.
 

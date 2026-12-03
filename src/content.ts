@@ -8,8 +8,8 @@ export const profile = {
 };
 
 export const experience = [
-  { role: "DevOps / MLOps Engineer", org: "Fink", detail: "2025 – now · Real-time ML on Kubernetes" },
-  { role: "Lead Developer", org: "Fintech startup", detail: "2026 – now · Mobile app and APIs" },
+  { role: "DevOps / MLOps Engineer", org: "Fink", detail: "Since 2025 · Real-time ML on Kubernetes" },
+  { role: "Lead Developer", org: "Fintech startup", detail: "Since 2026 · Mobile app and APIs" },
 ];
 
 export const pipeline = ["Code", "Build", "Container", "Cluster", "Users"];
