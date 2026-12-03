@@ -1,6 +1,6 @@
 # Landing de Farid
 
-Page perso style Apple, publiée sur GitHub sous `Farid841/farid-portfolio`, à déployer sur Vercel.
+Page perso style Apple, publiée sur GitHub sous `Farid841/portfolio`, à déployer sur Vercel.
 
 ## Stack
 
