@@ -1,105 +1,147 @@
 import Image from "next/image";
-import { profile, projects, services, steps } from "@/content";
+import { experience, opsboard, pipeline, process, profile, stack } from "@/content";
 
-function Tag({ children }: { children: string }) {
-  return <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">{children}</span>;
-}
-
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="mx-auto max-w-5xl px-6 py-20">
-      <h2 className="mb-10 text-3xl font-semibold text-white">{title}</h2>
-      {children}
-    </section>
+function Avatar() {
+  return profile.avatar ? (
+    <Image src={profile.avatar} alt={profile.firstName} width={128} height={128} className="squircle size-[1.1em] object-cover [--radius-tile:0.28em]" />
+  ) : (
+    <span className="squircle inline-grid size-[1.1em] place-items-center bg-ink text-white [--radius-tile:0.28em]">
+      <span className="text-[0.38em] font-semibold tracking-normal">{profile.initials}</span>
+    </span>
   );
 }
 
 export default function Home() {
   return (
-    <main>
-      <nav className="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <span className="font-semibold text-white">{profile.name}</span>
-          <div className="flex gap-6 text-sm text-slate-400">
-            {["services", "work", "process", "contact"].map((s) => (
-              <a key={s} href={`#${s}`} className="capitalize hover:text-white">{s}</a>
-            ))}
-          </div>
-        </div>
-      </nav>
-
-      <header className="mx-auto max-w-5xl px-6 pt-28 pb-20">
-        <p className="mb-4 text-sm font-medium text-blue-400">{profile.title}</p>
-        <h1 className="max-w-3xl text-5xl font-bold leading-tight text-white md:text-6xl">
-          From idea to production, <span className="text-blue-500">built to last.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-slate-400">{profile.pitch}</p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a href={profile.freelancer} className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-500">
-            Hire me on Freelancer
-          </a>
-          <a href="#work" className="rounded-lg border border-slate-700 px-6 py-3 font-medium hover:bg-slate-900">
-            See my work
-          </a>
-        </div>
+    <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+      <header className="flex items-center justify-between py-8">
+        <span className="text-[17px] font-semibold">{profile.firstName} M.</span>
+        <nav className="flex gap-7 text-[15px] text-muted">
+          <a href="#work" className="hover:text-ink">Work</a>
+          <a href={profile.github} className="hover:text-ink">GitHub</a>
+        </nav>
       </header>
 
-      <Section id="services" title="What I do">
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((s) => (
-            <article key={s.title} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-              <h3 className="text-lg font-semibold text-white">{s.title}</h3>
-              <p className="mt-2 text-slate-400">{s.text}</p>
-              <div className="mt-4 flex flex-wrap gap-2">{s.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-            </article>
-          ))}
+      <section className="pt-14 pb-16 sm:pt-24">
+        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.05] font-semibold">
+          <span className="inline-flex items-center gap-[0.22em] align-bottom">
+            Hi, I’m <Avatar /> {profile.firstName}.
+          </span>
+          <br />
+          <span className="text-quiet">I build </span>web apps
+          <span className="text-quiet"> and run them in </span>production.
+        </h1>
+
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a href={profile.freelancer} className="btn-primary">Hire me on Freelancer</a>
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-tile px-4 py-2 text-[15px]">
+            <span className="status-dot size-2 rounded-full bg-green" />
+            Available for new projects
+          </span>
         </div>
-      </Section>
+      </section>
 
-      <Section id="work" title="Selected work">
-        <div className="space-y-8">
-          {projects.map((p) => (
-            <article key={p.name} className="grid gap-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:grid-cols-2">
-              {p.image && (
-                <Image src={p.image} alt={p.name} width={1280} height={1200} className="rounded-xl border border-slate-800" />
-              )}
-              <div className={p.image ? "" : "md:col-span-2"}>
-                <h3 className="text-xl font-semibold text-white">{p.name}</h3>
-                <p className="mt-3 text-slate-400">{p.text}</p>
-                <div className="mt-4 flex flex-wrap gap-2">{p.stack.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-                {p.href && <a href={p.href} className="mt-6 inline-block text-blue-400 hover:underline">View source →</a>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
+      <main id="work" className="grid gap-5 pb-24 md:grid-cols-6">
+        <article className="tile flex flex-col gap-6 md:col-span-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <span className="pill-label">From commit to production</span>
+            <p className="max-w-md text-[15px] text-muted">
+              The part most developers hand off is the part I do every day: containers, clusters and CI/CD.
+            </p>
+          </div>
+          <ol className="flex flex-col gap-1.5 sm:flex-row">
+            {pipeline.map((step) => (
+              <li key={step} className="stage flex-1 bg-ink py-5 pr-6 pl-8 text-[17px] font-medium text-white">
+                {step}
+              </li>
+            ))}
+          </ol>
+        </article>
 
-      <Section id="process" title="How I work">
-        <ol className="grid gap-6 md:grid-cols-3">
-          {steps.map(([title, text], i) => (
-            <li key={title} className="rounded-2xl border border-slate-800 p-6">
-              <span className="text-sm text-blue-400">0{i + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-slate-400">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+        <article className="tile grid gap-8 md:col-span-6 md:grid-cols-[1fr_1.35fr] md:items-center">
+          <div className="flex flex-col gap-4">
+            <span className="pill-label">Project</span>
+            <h2 className="text-4xl font-semibold">{opsboard.name}</h2>
+            <p className="text-[17px] leading-relaxed text-muted">{opsboard.summary}</p>
+            <p className="text-[15px]">{opsboard.stack}</p>
+            <a href={opsboard.href} className="mt-2 w-fit text-[17px] text-blue hover:underline">View the code on GitHub</a>
+          </div>
+          <Image
+            src={opsboard.image}
+            alt="OpsBoard dashboard with task list and team workload chart"
+            width={1280}
+            height={1200}
+            className="squircle border border-hairline [--radius-tile:1.25rem]"
+          />
+        </article>
 
-      <Section id="contact" title="Let's work together">
-        <p className="max-w-2xl text-slate-400">
-          Have a project in mind? Send me a message with a short description — I usually reply within a few hours.
-          I work in English and French.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a href={profile.freelancer} className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-500">Freelancer.com</a>
-          <a href={profile.github} className="rounded-lg border border-slate-700 px-6 py-3 font-medium hover:bg-slate-900">GitHub</a>
-        </div>
-      </Section>
+        <article className="tile flex flex-col gap-6 md:col-span-3">
+          <span className="pill-label">Experience</span>
+          <ol className="relative flex flex-col gap-7 border-l border-hairline pl-6">
+            {experience.map((e) => (
+              <li key={e.role} className="relative">
+                <span className="absolute top-2 -left-[29px] size-2.5 rounded-full bg-ink" />
+                <p className="text-[19px] font-medium">{e.role} at {e.org}</p>
+                <p className="text-[15px] text-muted">{e.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
 
-      <footer className="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} {profile.name}
+        <article className="tile flex flex-col gap-6 md:col-span-3">
+          <span className="pill-label">Tools I use daily</span>
+          <ul className="flex flex-wrap gap-2">
+            {stack.map((s, i) => (
+              <li key={s.name}>
+                <button
+                  popoverTarget={`tip-${i}`}
+                  popoverTargetAction="toggle"
+                  style={{ anchorName: `--chip-${i}` } as React.CSSProperties}
+                  className="rounded-full bg-canvas px-4 py-2 text-[15px] transition-colors hover:bg-hairline"
+                >
+                  {s.name}
+                </button>
+                <span
+                  id={`tip-${i}`}
+                  popover="auto"
+                  style={{ positionAnchor: `--chip-${i}` } as React.CSSProperties}
+                  className="stack-tip rounded-xl bg-ink px-3 py-1.5 text-[13px] text-white"
+                >
+                  {s.note}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="tile flex flex-col gap-6 md:col-span-4">
+          <span className="pill-label">How I work</span>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {process.map((p, i) => (
+              <li key={p.title}>
+                <p className="text-[15px] text-muted">Step {i + 1}</p>
+                <p className="mt-1 text-[19px] font-medium">{p.title}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article className="tile flex flex-col justify-between gap-6 bg-ink text-white md:col-span-2">
+          <p className="text-[24px] leading-snug font-semibold">Have a project in mind?</p>
+          <div className="flex flex-col gap-3">
+            <p className="text-[15px] text-white/60">I reply within a few hours, in English or French.</p>
+            <a href={profile.freelancer} className="w-fit rounded-full bg-white px-6 py-3 text-[15px] font-medium text-ink hover:bg-canvas">
+              Message me
+            </a>
+          </div>
+        </article>
+      </main>
+
+      <footer className="flex justify-between border-t border-hairline py-8 text-[13px] text-muted">
+        <span>© {new Date().getFullYear()} {profile.firstName} M.</span>
+        <a href={profile.github} className="hover:text-ink">github.com/Farid841</a>
       </footer>
-    </main>
+    </div>
   );
 }
